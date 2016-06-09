@@ -19,17 +19,29 @@ The "n messages logged" counters can't be reset while the firewall is operationa
 In the following example, the firewall begins with 460,864 messages that have already been sent to the buffer, because buffered logging has been active in the past.
 
 `Firewall# show logging`
+
 `Syslog logging: enabled`
+
   `Facility: 20`
+
   `Timestamp logging: disabled`
+
   `Standby logging: disabled`
+
   `Console logging: disabled`
+
   `Monitor logging: disabled`
+
   `Buffer logging: level informational, 460864 messages logged`
+
   `Trap logging: level warnings, 1882119 messages logged`
+
     `Logging to outside 192.168.254.100`
+
   `History logging: disabled`
+
   `Device ID: disabled`
+
 
 3.	Wait 1 minute and then see how many messages were sent to the buffer:
 
@@ -42,33 +54,61 @@ Note the number of buffer messages logged now, and calculate the difference betw
 In the following example, the firewall begins with 438,113 buffered messages. After 1 minute of buffered logging at severity level 6 (informational), the counter has risen to 460,864. 460,864 minus 438,113 equals 22,751 messages in one minute, or 379 messages per second.
 
 `Firewall# config term`
+
 `Firewall(config)# logging buffered informational`
+
 `Firewall(config)# exit`
+
 `Firewall# show logging`
+
 `Syslog logging: enabled`
+
   `Facility: 20`
+
   `Timestamp logging: disabled`
+
   `Standby logging: disabled`
+
   `Console logging: disabled`
+
   `Monitor logging: disabled`
+
   `Buffer logging: level warnings, 438113 messages logged`
+
   `Trap logging: level warnings, 1882092 messages logged`
+
     `Logging to outside 192.168.254.100`
+
   `History logging: disabled`
+
   `Device ID: disabled`
+
 `[after one minute]`
+
 `Firewall# show logging`
+
 `Syslog logging: enabled`
+
   `Facility: 20`
+
   `Timestamp logging: disabled`
+
   `Standby logging: disabled`
+
   `Console logging: disabled`
+
   `Monitor logging: disabled`
+
   `Buffer logging: level informational, 460864 messages logged`
+
   `Trap logging: level warnings, 1882119 messages logged`
+
     `Logging to outside 192.168.254.100`
+
   `History logging: disabled`
+
   `Device ID: disabled`
+
 
 
 As you might expect, higher severity levels generate more logging messages. This is because the firewall reports on more types of normal activity. Higher severity levels actually mean that the events reported are less severe (more normal). Figure 9-3 shows a sample breakdown of the Syslog severity levels in messages that were collected over an hour from a firewall supporting an enterprise of several thousand users. Notice how the number of Local4.Critical (level 2) messages are few, progressing to the very large number of Local4.Info (level 6) messages.
