@@ -36,7 +36,7 @@ In the following example, the firewall begins with 460,864 messages that have al
 
   `Trap logging: level warnings, 1882119 messages logged`
 
-    `Logging to outside 192.168.254.100`
+  `Logging to outside 192.168.254.100`
 
   `History logging: disabled`
 
