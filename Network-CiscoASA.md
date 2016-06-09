@@ -4,7 +4,7 @@ You can get an idea of how many events per second a firewall generates without h
 
 1.	Enable logging to the buffer at a severity level:
 
-Firewall(config)# logging buffered level
+`Firewall(config)# logging buffered level`
 
 Here, the severity level is set to level (0 to 7): emergencies (0), alerts (1), critical(2), errors (3), warnings (4), notifications (5), informational (6), or debugging (7). The higher the level, the more messages (and types of messages) that are generated.
 
