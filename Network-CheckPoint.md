@@ -4,13 +4,16 @@ Follow these steps to calculate/count the total amount of all FireWall Logs per 
 
 1. Connect to CLI on Security Management Server - over SSH, or console. Note:
 On Multi-Domain Management Server, go to the context of the relevant Domain Management Server:
+
 `[Expert@HostName]# mdsenv [Domain_Name|Domain_IP] `
 
-1. Go to the Log directory: 
+1. Go to the Log directory:
+ 
 `[Expert@HostName]# cd $FWDIR/log `
 
 1. Check by how much the size of the Pointer File grows during specific time
 (the time should be high enough to accumulate enough logs - e.g., 120 sec, 180 sec, etc): 
+
 `[Expert@HostName]# ls -l fw.logptr ; sleep SLEEP_TIME ; ls -l fw.logptr `
 
 1. Calculate the log rate per this formula: 
